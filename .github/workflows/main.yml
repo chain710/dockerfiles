@@ -58,7 +58,7 @@ jobs:
           ARGS=$(echo "${{ github.event.inputs.buildargs }}" | tr ',' '\n')
           echo "::set-output name=buildargs::${ARGS}"
       - name: build image
-        uses: docker/build-push-action@v2
+        uses: docker/build-push-action@v4
         with:
           context: ${{ github.event.inputs.context }}
           file: ${{ github.event.inputs.context }}/Dockerfile
